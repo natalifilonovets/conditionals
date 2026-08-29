@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Conditionals 1–2–3 | B2 Grammar Practice</title>
+<style>
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --text:#202331;
+  --muted:#6b7280;
+  --line:#e6e8ef;
+  --violet:#6d5dfc;
+  --violet2:#8d6cff;
+  --blue:#4f7cff;
+  --good:#15803d;
+  --goodbg:#ecfdf3;
+  --bad:#b91c1c;
+  --badbg:#fef2f2;
+  --shadow:0 14px 36px rgba(32,35,49,.08);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(109,93,252,.12), transparent 24%),
+    radial-gradient(circle at 88% 10%, rgba(79,124,255,.10), transparent 20%),
+    var(--bg);
+  padding:34px 16px 64px;
+}
+
+.wrapper{width:min(980px,100%);margin:auto}
+
+.hero{
+  background:linear-gradient(135deg,#5f55e8,#7c63ff 55%,#4f7cff);
+  color:white;
+  border-radius:30px;
+  padding:36px;
+  box-shadow:0 20px 55px rgba(95,85,232,.25);
+  position:relative;
+  overflow:hidden;
+}
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;border-radius:50%;background:rgba(255,255,255,.10)
+}
+.hero:before{width:230px;height:230px;right:-80px;top:-80px}
+.hero:after{width:130px;height:130px;left:-35px;bottom:-70px}
+
+.kicker{
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  opacity:.82;
+  margin-bottom:10px;
+}
+h1{
+  font-size:clamp(32px,6vw,54px);
+  line-height:1;
+  margin:0;
+  max-width:760px;
+}
+.hero p{
+  max-width:760px;
+  margin:16px 0 0;
+  line-height:1.6;
+  font-size:16px;
+  opacity:.94;
+}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.14);
+  padding:7px 11px;border-radius:999px;
+  font-size:13px;font-weight:800
+}
+
+.rules{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:18px;
+}
+.rule{
+  background:rgba(255,255,255,.97);
+  border:1px solid rgba(230,232,239,.9);
+  box-shadow:var(--shadow);
+  border-radius:19px;
+  padding:17px;
+}
+.rule .tag{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:900;
+  color:#5548df;
+  background:#efedff;
+  margin-bottom:8px;
+}
+.rule b{font-size:15px}
+.rule p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.formula{
+  margin-top:9px;
+  padding:8px 10px;
+  border-radius:10px;
+  background:#f7f7fb;
+  font-size:12px;
+  font-weight:800;
+  line-height:1.45;
+}
+
+.progress{
+  margin-top:18px;
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  border-radius:18px;
+  padding:15px 17px;
+  display:flex;gap:16px;align-items:center
+}
+.progress-copy{min-width:155px}
+.progress-copy strong{display:block;font-size:14px}
+.progress-copy span{font-size:12px;color:var(--muted)}
+.track{height:11px;flex:1;background:#eceef5;border-radius:999px;overflow:hidden}
+.fill{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--violet),var(--blue));
+  border-radius:999px;
+  transition:.2s ease
+}
+
+.section{
+  margin-top:25px;
+}
+.section-head{
+  display:flex;align-items:end;justify-content:space-between;gap:12px;
+  margin-bottom:11px;
+}
+.section-head h2{margin:0;font-size:23px}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+.grid{display:grid;gap:13px}
+.question{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  padding:20px;
+  transition:.2s ease;
+}
+.question.correct{border-color:#9ee5b6}
+.question.wrong{border-color:#f4abab}
+.qrow{display:flex;gap:12px;align-items:flex-start}
+.num{
+  width:35px;height:35px;flex:0 0 35px;
+  display:grid;place-items:center;
+  border-radius:11px;
+  background:#f0efff;color:#5a4ce5;
+  font-weight:900;font-size:12px
+}
+.qtext{
+  font-size:17px;
+  line-height:1.5;
+  font-weight:760;
+  padding-top:3px
+}
+.context{
+  display:block;
+  margin-bottom:4px;
+  color:#626779;
+  font-size:12px;
+  font-weight:750;
+  text-transform:uppercase;
+  letter-spacing:.05em
+}
+.options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  margin-top:15px;
+}
+.option{
+  text-align:left;
+  border:1px solid #dcdfe8;
+  background:#fff;
+  border-radius:13px;
+  padding:11px 13px;
+  cursor:pointer;
+  font:inherit;
+  font-size:14px;
+  line-height:1.35;
+  color:#363b4a;
+  font-weight:760;
+  transition:.15s ease;
+}
+.option:hover{
+  transform:translateY(-1px);
+  border-color:#aaa4ff;
+  background:#f8f7ff
+}
+.option.selected{
+  border-color:var(--violet);
+  background:#efeeff;
+  color:#5146db
+}
+.option.good{
+  background:var(--goodbg);
+  border-color:#86efac;
+  color:var(--good)
+}
+.option.bad{
+  background:var(--badbg);
+  border-color:#fca5a5;
+  color:var(--bad)
+}
+.feedback{
+  min-height:20px;
+  margin-top:11px;
+  font-size:13px;
+  font-weight:800
+}
+.feedback.good{color:var(--good)}
+.feedback.bad{color:var(--bad)}
+
+.actions{
+  position:sticky;
+  bottom:12px;
+  z-index:5;
+  margin-top:28px;
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 20px 45px rgba(32,35,49,.14);
+  padding:13px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center
+}
+.btns{display:flex;gap:9px;flex-wrap:wrap}
+.action{
+  border:0;border-radius:13px;padding:12px 17px;
+  font-size:14px;font-weight:900;cursor:pointer
+}
+.primary{background:linear-gradient(135deg,var(--violet),var(--blue));color:white}
+.secondary{background:#eff1f6;color:#444b59}
+.score{text-align:right}
+.score small{display:block;color:var(--muted);font-size:11px;font-weight:800}
+.score strong{font-size:22px}
+
+.summary{
+  display:none;
+  margin-top:18px;
+  border-radius:20px;
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  padding:20px;
+}
+.summary.show{display:block}
+.summary h3{margin:0 0 7px;font-size:20px}
+.summary p{margin:0;color:var(--muted);line-height:1.6}
+
+footer{
+  text-align:center;
+  color:#9297a5;
+  font-size:12px;
+  margin-top:28px
+}
+
+@media(max-width:720px){
+  body{padding:18px 10px 50px}
+  .hero{padding:27px 22px}
+  .rules{grid-template-columns:1fr}
+  .options{grid-template-columns:1fr}
+  .progress{flex-direction:column;align-items:flex-start}
+  .track{width:100%}
+  .actions{flex-direction:column;align-items:stretch}
+  .score{text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<section class="hero">
+  <div class="kicker">B2 Vocabulary · Grammar Focus</div>
+  <h1>Conditionals: Types 1, 2 & 3</h1>
+  <p>
+    The vocabulary is intentionally a little more advanced, but the grammar focus is clear:
+    choose between real future possibilities, hypothetical present/future situations, and unreal past situations.
+  </p>
+  <div class="pills">
+    <span class="pill">Type 1</span>
+    <span class="pill">Type 2</span>
+    <span class="pill">Type 3</span>
+    <span class="pill">24 questions</span>
+    <span class="pill">Auto-check</span>
+  </div>
+</section>
+
+<section class="rules">
+  <div class="rule">
+    <span class="tag">TYPE 1</span><br>
+    <b>Real / possible future</b>
+    <p>Use it for a realistic condition and its likely result.</p>
+    <div class="formula">If + Present Simple → will + infinitive</div>
+  </div>
+  <div class="rule">
+    <span class="tag">TYPE 2</span><br>
+    <b>Hypothetical now / future</b>
+    <p>Use it for an imaginary or unlikely situation.</p>
+    <div class="formula">If + Past Simple → would + infinitive</div>
+  </div>
+  <div class="rule">
+    <span class="tag">TYPE 3</span><br>
+    <b>Unreal past</b>
+    <p>Use it for a past situation that cannot be changed.</p>
+    <div class="formula">If + Past Perfect → would have + V3</div>
+  </div>
+</section>
+
+<section class="progress">
+  <div class="progress-copy">
+    <strong>Your progress</strong>
+    <span id="progressText">0 of 24 answered</span>
+  </div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</section>
+
+<div id="quiz"></div>
+
+<section class="summary" id="summary">
+  <h3 id="summaryTitle"></h3>
+  <p id="summaryText"></p>
+</section>
+
+<div class="actions">
+  <div class="btns">
+    <button class="action primary" id="checkBtn">Check answers</button>
+    <button class="action secondary" id="resetBtn">Try again</button>
+  </div>
+  <div class="score">
+    <small>Your score</small>
+    <strong id="score">— / 24</strong>
+  </div>
+</div>
+
+<footer>Conditionals 1–2–3 · Grammar practice for an upper-intermediate learner</footer>
+
+</div>
+
+<script>
+const groups = [
+{
+  title:"Part 1 — Choose the correct form",
+  subtitle:"Focus on the tense pattern inside each conditional.",
+  items:[
+    {
+      q:"If the company ___ the deadline, it will lose an important client.",
+      options:["misses","missed","had missed","would miss"],
+      answer:"misses",
+      expl:"Type 1: If + Present Simple, then will + infinitive."
+    },
+    {
+      q:"If I ___ more confident, I would apply for that position.",
+      options:["am","were","had been","will be"],
+      answer:"were",
+      expl:"Type 2: an unreal or hypothetical present situation."
+    },
+    {
+      q:"If they had checked the figures more carefully, they ___ the error.",
+      options:["will notice","would notice","would have noticed","noticed"],
+      answer:"would have noticed",
+      expl:"Type 3: Past Perfect + would have + past participle."
+    },
+    {
+      q:"If the weather ___ tomorrow, we will postpone the hike.",
+      options:["gets worse","got worse","had got worse","would get worse"],
+      answer:"gets worse",
+      expl:"Type 1: a real future possibility."
+    },
+    {
+      q:"If she ___ so much on other people's opinions, she would feel less anxious.",
+      options:["doesn't rely","didn't rely","hadn't relied","won't rely"],
+      answer:"didn't rely",
+      expl:"Type 2: Past Simple after if for a hypothetical present."
+    },
+    {
+      q:"If we ___ the warning, we wouldn't have taken that road.",
+      options:["see","saw","had seen","would see"],
+      answer:"had seen",
+      expl:"Type 3: the if-clause needs Past Perfect."
+    },
+    {
+      q:"If the negotiations ___ smoothly, both sides will sign the agreement next week.",
+      options:["go","went","had gone","would go"],
+      answer:"go",
+      expl:"Type 1 describes a realistic future result."
+    },
+    {
+      q:"If I ___ in charge of the project, I would simplify the whole process.",
+      options:["am","was / were","had been","will be"],
+      answer:"was / were",
+      expl:"Type 2 uses Past Simple; 'were' is especially common in formal hypothetical English."
+    }
+  ]
+},
+{
+  title:"Part 2 — Choose the sentence that matches the situation",
+  subtitle:"Decide whether the situation is real, imaginary now, or impossible to change because it is in the past.",
+  items:[
+    {
+      ctx:"REAL POSSIBILITY",
+      q:"There is a chance the supplier will reduce the price.",
+      options:[
+        "If the supplier reduces the price, we will place a larger order.",
+        "If the supplier reduced the price, we would place a larger order.",
+        "If the supplier had reduced the price, we would have placed a larger order.",
+        "If the supplier would reduce the price, we placed a larger order."
+      ],
+      answer:"If the supplier reduces the price, we will place a larger order.",
+      expl:"This is a realistic future possibility, so Type 1 is needed."
+    },
+    {
+      ctx:"HYPOTHETICAL PRESENT",
+      q:"You do not live closer to the office, but imagine that you did.",
+      options:[
+        "If you live closer, you will walk to work.",
+        "If you lived closer, you would walk to work.",
+        "If you had lived closer, you would have walked to work.",
+        "If you would live closer, you walked to work."
+      ],
+      answer:"If you lived closer, you would walk to work.",
+      expl:"This is imaginary now, so use Type 2."
+    },
+    {
+      ctx:"REGRET ABOUT THE PAST",
+      q:"She didn't back up the files, and then she lost them.",
+      options:[
+        "If she backs up the files, she won't lose them.",
+        "If she backed up the files, she wouldn't lose them.",
+        "If she had backed up the files, she wouldn't have lost them.",
+        "If she would have backed up the files, she didn't lose them."
+      ],
+      answer:"If she had backed up the files, she wouldn't have lost them.",
+      expl:"The event is finished and cannot be changed, so use Type 3."
+    },
+    {
+      ctx:"REAL FUTURE CONSEQUENCE",
+      q:"The team may not finish the report today.",
+      options:[
+        "If they don't finish it today, the manager will ask for an explanation.",
+        "If they didn't finish it today, the manager would ask for an explanation.",
+        "If they hadn't finished it today, the manager would have asked for an explanation.",
+        "If they won't finish it today, the manager asks for an explanation."
+      ],
+      answer:"If they don't finish it today, the manager will ask for an explanation.",
+      expl:"The condition is still genuinely possible, so Type 1 fits."
+    },
+    {
+      ctx:"UNLIKELY IDEA",
+      q:"You are imagining having unlimited time and money.",
+      options:[
+        "If I have unlimited time and money, I will travel for a year.",
+        "If I had unlimited time and money, I would travel for a year.",
+        "If I had had unlimited time and money, I would have travelled for a year.",
+        "If I would have unlimited time and money, I travelled for a year."
+      ],
+      answer:"If I had unlimited time and money, I would travel for a year.",
+      expl:"The situation is imaginary in the present, so use Type 2."
+    },
+    {
+      ctx:"PAST CONSEQUENCE",
+      q:"He ignored the safety instructions, and an accident happened.",
+      options:[
+        "If he follows the instructions, the accident won't happen.",
+        "If he followed the instructions, the accident wouldn't happen.",
+        "If he had followed the instructions, the accident wouldn't have happened.",
+        "If he would follow the instructions, the accident didn't happen."
+      ],
+      answer:"If he had followed the instructions, the accident wouldn't have happened.",
+      expl:"This describes an unreal alternative to a finished past event: Type 3."
+    },
+    {
+      ctx:"REAL POSSIBILITY",
+      q:"The presentation may impress the investors.",
+      options:[
+        "If the presentation impresses them, they will probably fund the project.",
+        "If the presentation impressed them, they would probably fund the project.",
+        "If the presentation had impressed them, they would probably have funded the project.",
+        "If the presentation will impress them, they probably fund the project."
+      ],
+      answer:"If the presentation impresses them, they will probably fund the project.",
+      expl:"This is still possible in the future, so Type 1 is correct."
+    },
+    {
+      ctx:"IMAGINARY PRESENT",
+      q:"She isn't the CEO, but imagine she were.",
+      options:[
+        "If she is the CEO, she will change the policy.",
+        "If she were the CEO, she would change the policy.",
+        "If she had been the CEO, she would have changed the policy.",
+        "If she would be the CEO, she changed the policy."
+      ],
+      answer:"If she were the CEO, she would change the policy.",
+      expl:"Imaginary present situation = Type 2."
+    }
+  ]
+},
+{
+  title:"Part 3 — Mixed B2 challenge",
+  subtitle:"The vocabulary is more advanced, but the grammar rule stays the same.",
+  items:[
+    {
+      q:"If the government introduces stricter regulations, some companies ___ their strategy.",
+      options:["will revise","would revise","would have revised","revised"],
+      answer:"will revise",
+      expl:"Type 1: realistic future result."
+    },
+    {
+      q:"If social media ___ less addictive, people might spend more time offline.",
+      options:["is","were","had been","will be"],
+      answer:"were",
+      expl:"Type 2: hypothetical present situation."
+    },
+    {
+      q:"If the researchers ___ the data earlier, they could have prevented the misleading conclusion.",
+      options:["analyse","analysed","had analysed","would analyse"],
+      answer:"had analysed",
+      expl:"Type 3: unreal past condition."
+    },
+    {
+      q:"If the new policy proves effective, it ___ across the entire organisation.",
+      options:["will be adopted","would be adopted","would have been adopted","was adopted"],
+      answer:"will be adopted",
+      expl:"Type 1: a possible future outcome."
+    },
+    {
+      q:"If I ___ his argument more convincing, I would support the proposal.",
+      options:["find","found","had found","will find"],
+      answer:"found",
+      expl:"Type 2: a hypothetical opinion in the present."
+    },
+    {
+      q:"If the journalist had verified the source, the article ___ so much controversy.",
+      options:["won't cause","wouldn't cause","wouldn't have caused","didn't cause"],
+      answer:"wouldn't have caused",
+      expl:"Type 3: an unreal past result."
+    },
+    {
+      q:"If we don't address the issue now, it ___ significantly worse.",
+      options:["will become","would become","would have become","became"],
+      answer:"will become",
+      expl:"Type 1: real warning about the future."
+    },
+    {
+      q:"If the technology ___ more affordable, smaller businesses would adopt it.",
+      options:["is","were","had been","will be"],
+      answer:"were",
+      expl:"Type 2: the speaker imagines a different present situation."
+    }
+  ]
+}
+];
+
+const quiz = document.getElementById("quiz");
+const selections = {};
+let allItems = [];
+groups.forEach((g, gi)=>g.items.forEach((item, ii)=>allItems.push({...item, gi, ii})));
+
+function esc(s){
+  return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+}
+
+function render(){
+  quiz.innerHTML="";
+  let globalIndex=0;
+  groups.forEach((group,gi)=>{
+    const sec=document.createElement("section");
+    sec.className="section";
+    sec.innerHTML=`
+      <div class="section-head">
+        <div>
+          <h2>${group.title}</h2>
+          <p>${group.subtitle}</p>
+        </div>
+      </div>
+      <div class="grid" id="group-${gi}"></div>
+    `;
+    quiz.appendChild(sec);
+
+    const holder=sec.querySelector(".grid");
+    group.items.forEach((item,ii)=>{
+      const idx=globalIndex++;
+      const card=document.createElement("article");
+      card.className="question";
+      card.dataset.index=idx;
+
+      const ctx=item.ctx ? `<span class="context">${item.ctx}</span>` : "";
+      card.innerHTML=`
+        <div class="qrow">
+          <div class="num">${String(idx+1).padStart(2,"0")}</div>
+          <div class="qtext">${ctx}${esc(item.q)}</div>
+        </div>
+        <div class="options">
+          ${item.options.map(opt=>`<button class="option" data-value="${esc(opt)}">${esc(opt)}</button>`).join("")}
+        </div>
+        <div class="feedback"></div>
+      `;
+
+      card.querySelectorAll(".option").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+          card.querySelectorAll(".option").forEach(b=>b.classList.remove("selected","good","bad"));
+          btn.classList.add("selected");
+          selections[idx]=btn.dataset.value;
+          card.classList.remove("correct","wrong");
+          const fb=card.querySelector(".feedback");
+          fb.textContent="";
+          fb.className="feedback";
+          updateProgress();
+        });
+      });
+      holder.appendChild(card);
+    });
+  });
+}
+
+function updateProgress(){
+  const n=Object.keys(selections).length;
+  document.getElementById("progressText").textContent=`${n} of ${allItems.length} answered`;
+  document.getElementById("fill").style.width=`${(n/allItems.length)*100}%`;
+}
+
+function checkAnswers(){
+  let score=0;
+  allItems.forEach((item,idx)=>{
+    const card=quiz.querySelector(`[data-index="${idx}"]`);
+    const fb=card.querySelector(".feedback");
+    const selected=selections[idx];
+
+    card.classList.remove("correct","wrong");
+    card.querySelectorAll(".option").forEach(b=>b.classList.remove("good","bad"));
+
+    if(!selected){
+      card.classList.add("wrong");
+      fb.className="feedback bad";
+      fb.textContent="Choose an answer first.";
+      return;
+    }
+
+    const selectedBtn=[...card.querySelectorAll(".option")].find(b=>b.dataset.value===selected);
+    const correctBtn=[...card.querySelectorAll(".option")].find(b=>b.dataset.value===item.answer);
+
+    if(selected===item.answer){
+      score++;
+      card.classList.add("correct");
+      selectedBtn.classList.add("good");
+      fb.className="feedback good";
+      fb.textContent=item.expl;
+    }else{
+      card.classList.add("wrong");
+      selectedBtn.classList.add("bad");
+      if(correctBtn) correctBtn.classList.add("good");
+      fb.className="feedback bad";
+      fb.textContent=`Correct: ${item.answer}. ${item.expl}`;
+    }
+  });
+
+  document.getElementById("score").textContent=`${score} / ${allItems.length}`;
+
+  const summary=document.getElementById("summary");
+  const title=document.getElementById("summaryTitle");
+  const text=document.getElementById("summaryText");
+  const pct=Math.round(score/allItems.length*100);
+
+  if(pct>=88){
+    title.textContent="Excellent control of conditionals";
+    text.textContent="You can distinguish real future conditions, hypothetical present situations and unreal past situations very confidently.";
+  }else if(pct>=70){
+    title.textContent="Strong result";
+    text.textContent="You understand the main differences. Review the questions you missed and pay special attention to the tense used after if.";
+  }else if(pct>=50){
+    title.textContent="Good start — review the patterns";
+    text.textContent="Focus on the timeline: possible future = Type 1, imaginary now = Type 2, impossible past = Type 3.";
+  }else{
+    title.textContent="Let's strengthen the grammar pattern";
+    text.textContent="Start with the three formulas at the top, then try the test again slowly. First decide: future possibility, imaginary present, or unreal past?";
+  }
+  summary.classList.add("show");
+  summary.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function resetQuiz(){
+  Object.keys(selections).forEach(k=>delete selections[k]);
+  document.getElementById("score").textContent=`— / ${allItems.length}`;
+  document.getElementById("summary").classList.remove("show");
+  render();
+  updateProgress();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.getElementById("checkBtn").addEventListener("click",checkAnswers);
+document.getElementById("resetBtn").addEventListener("click",resetQuiz);
+
+render();
+updateProgress();
+</script>
+</body>
+</html>
